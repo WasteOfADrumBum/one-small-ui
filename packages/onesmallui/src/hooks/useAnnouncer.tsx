@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../utils/cx';
+import { modalRegion } from '../utils/modalStack';
 import { cls } from '../utils/prefix';
 
 export type Politeness = 'polite' | 'assertive';
@@ -74,7 +75,8 @@ export function AnnouncerProvider({ children }: { children?: ReactNode }) {
   const polite = useRef<HTMLDivElement>(null);
   const assertive = useRef<HTMLDivElement>(null);
   const announce = useCallback<Announce>((message, { politeness = 'polite' } = {}) => {
-    write(politeness === 'assertive' ? assertive.current : polite.current, message);
+    // An open modal makes the app's regions inert, so speak from inside it.
+    write(modalRegion(politeness) ?? (politeness === 'assertive' ? assertive.current : polite.current), message);
   }, []);
   useEffect(
     () => () => {
@@ -110,7 +112,7 @@ function globalRegion(politeness: Politeness) {
 
 const announceGlobally: Announce = (message, { politeness = 'polite' } = {}) => {
   if (typeof document === 'undefined') return;
-  write(globalRegion(politeness), message);
+  write(modalRegion(politeness) ?? globalRegion(politeness), message);
 };
 
 /**

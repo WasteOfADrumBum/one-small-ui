@@ -25,9 +25,11 @@ import {
   TabPanel,
   Tabs,
   Toast,
+  ToastProvider,
   Toggler,
   Tooltip,
   TooltipProvider,
+  useToast,
 } from '../src';
 
 describe('Dialog', () => {
@@ -285,5 +287,40 @@ describe('Carousel, Toast, Toggler', () => {
     expect(btn).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('t2')).toHaveClass('on');
     expect(screen.getByTestId('t1')).toHaveAttribute('data-x', '1');
+  });
+});
+
+describe('Toasts over a modal', () => {
+  it('render and announce inside the open modal, then return to the page', async () => {
+    function Saver() {
+      const { toast } = useToast();
+      return <button onClick={() => toast({ title: 'Saved', duration: null })}>save</button>;
+    }
+    function Demo() {
+      const [open, setOpen] = useState(false);
+      return (
+        <ToastProvider>
+          <button onClick={() => setOpen(true)}>open</button>
+          <Dialog open={open} onClose={() => setOpen(false)} title="Edit" animation="none">
+            <Saver />
+            <button onClick={() => setOpen(false)}>done</button>
+          </Dialog>
+        </ToastProvider>
+      );
+    }
+    render(<Demo />);
+    await userEvent.click(screen.getByText('open'));
+    const dialog = screen.getByRole('dialog', { name: 'Edit' });
+    await userEvent.click(screen.getByText('save'));
+    // showModal() makes everything outside the dialog inert, so the toast must live inside it.
+    const viewport = screen.getByRole('region', { name: 'Notifications' });
+    expect(dialog).toContainElement(viewport);
+    expect(viewport).toHaveTextContent('Saved');
+    const region = dialog.querySelector('[data-os-announcer="polite"]');
+    expect(region).not.toBeNull();
+    await vi.waitFor(() => expect(region).toHaveTextContent('Saved'));
+    await userEvent.click(screen.getByText('done'));
+    expect(dialog).not.toContainElement(screen.getByRole('region', { name: 'Notifications' }));
+    expect(dialog.querySelector('[data-os-announcer]')).toBeNull();
   });
 });
