@@ -319,7 +319,7 @@ function ToastHost({
   // showModal() makes everything outside the top modal inert, so while one is open the
   // viewport renders inside it, where its toasts can be seen, clicked and reached by keyboard.
   const modal = useSyncExternalStore(subscribeModals, topModal, () => null);
-  const inModal = (viewport: ReactNode) => (modal && placement !== 'inline' ? createPortal(viewport, modal) : viewport);
+  const inModal = (viewport: ReactNode) => (modal ? createPortal(viewport, modal) : viewport);
 
   return (
     <ToastContext.Provider value={value}>
