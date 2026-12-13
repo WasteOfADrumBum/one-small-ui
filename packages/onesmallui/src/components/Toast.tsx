@@ -137,7 +137,11 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   },
   ref,
 ) {
-  const [paused, setPaused] = useState(false);
+  // Hover and focus pause independently, so leaving with the pointer never
+  // restarts the timer while keyboard focus is still inside the toast.
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const paused = hovered || focused;
   const remaining = useRef(duration ?? 0);
   const started = useRef(0); // set when the timer starts
   const dismissRef = useLatestRef(onDismiss);
@@ -168,19 +172,20 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
       aria-atomic={live ? true : undefined}
       {...appearanceProps(appearance)}
       onPointerEnter={(e) => {
-        setPaused(true);
+        setHovered(true);
         onPointerEnter?.(e as never);
       }}
       onPointerLeave={(e) => {
-        setPaused(false);
+        setHovered(false);
         onPointerLeave?.(e as never);
       }}
       onFocus={(e) => {
-        setPaused(true);
+        setFocused(true);
         onFocus?.(e as never);
       }}
       onBlur={(e) => {
-        setPaused(false);
+        const next = e.relatedTarget as Node | null;
+        if (!next || !e.currentTarget.contains(next)) setFocused(false);
         onBlur?.(e as never);
       }}
       {...(rest as HTMLAttributes<HTMLElement>)}

@@ -198,7 +198,7 @@ export function toast(options: {
   duration?: number | null;
   placement?: string;
 }): HTMLElement {
-  const placement = options.placement ?? 'bottom-end';
+  const placement = options.placement ?? 'bottom-right';
   let viewport = document.querySelector<HTMLElement>(`.os-toast-viewport[data-placement="${placement}"]`);
   if (!viewport) {
     viewport = document.createElement('section');

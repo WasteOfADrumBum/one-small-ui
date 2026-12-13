@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
   Button,
@@ -18,6 +18,8 @@ import {
   NavItem,
   Navbar,
   Popover,
+  Radio,
+  RadioGroup,
   Tab,
   TabList,
   TabPanel,
@@ -57,6 +59,25 @@ describe('Dialog', () => {
     await userEvent.click(d2);
     expect(d2).toHaveAttribute('open');
     expect(d2).toHaveAttribute('data-shake');
+  });
+
+  it('treats a radio group as one Tab stop inside the focus trap', async () => {
+    render(
+      <Dialog open onClose={() => {}} title="Plan" animation="none">
+        <RadioGroup label="Size" defaultValue="b">
+          <Radio value="a" label="Small" />
+          <Radio value="b" label="Medium" />
+          <Radio value="c" label="Large" />
+        </RadioGroup>
+        <Button>Save</Button>
+      </Dialog>,
+    );
+    const checked = screen.getByRole('radio', { name: 'Medium' });
+    act(() => checked.focus());
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(checked).toHaveFocus();
   });
 
   it('keeps Modal working as a wrapper', () => {
@@ -226,6 +247,26 @@ describe('Carousel, Toast, Toggler', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Saved');
     await userEvent.click(screen.getByRole('button', { name: 'Dismiss notification' }));
     expect(onDismiss).toHaveBeenCalled();
+  });
+
+  it('keeps the toast timer paused while focus is inside, even after the pointer leaves', () => {
+    vi.useFakeTimers();
+    try {
+      const onDismiss = vi.fn();
+      render(<Toast title="Saved" duration={1000} onDismiss={onDismiss} action={{ label: 'Undo', onClick: () => {} }} />);
+      const toast = screen.getByRole('status');
+      const undo = screen.getByRole('button', { name: 'Undo' });
+      act(() => undo.focus());
+      fireEvent.pointerEnter(toast);
+      fireEvent.pointerLeave(toast);
+      act(() => void vi.advanceTimersByTime(5000));
+      expect(onDismiss).not.toHaveBeenCalled();
+      act(() => undo.blur());
+      act(() => void vi.advanceTimersByTime(1000));
+      expect(onDismiss).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('toggler toggles classes and attributes on targets', async () => {

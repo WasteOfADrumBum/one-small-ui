@@ -26,6 +26,32 @@ function focusContainer(el: HTMLElement) {
 }
 
 /**
+ * Collapses each native radio group to one Tab stop, as the browser does: the
+ * checked radio, else the first one. A group is radios sharing a name and form.
+ */
+function tabStops(items: HTMLElement[]): HTMLElement[] {
+  const radios = new Map<string, HTMLInputElement[]>();
+  const forms: (HTMLFormElement | null)[] = [];
+  const keyOf = (r: HTMLInputElement) => {
+    let f = forms.indexOf(r.form);
+    if (f === -1) f = forms.push(r.form) - 1;
+    return `${f}:${r.name}`;
+  };
+  for (const el of items) {
+    if (el instanceof HTMLInputElement && el.type === 'radio' && el.name) {
+      const key = keyOf(el);
+      const group = radios.get(key);
+      if (group) group.push(el);
+      else radios.set(key, [el]);
+    }
+  }
+  if (!radios.size) return items;
+  const keep = new Set<HTMLElement>();
+  for (const group of radios.values()) keep.add(group.find((r) => r.checked) ?? group[0]!);
+  return items.filter((el) => !(el instanceof HTMLInputElement && el.type === 'radio' && el.name) || keep.has(el));
+}
+
+/**
  * Keeps Tab and Shift+Tab inside `ref` while active, wrapping at both ends.
  * Focusables are looked up on every key press, so content added later is
  * included; disabled, hidden and inert elements are skipped. With nested traps
@@ -65,7 +91,7 @@ export function useFocusTrap(
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Tab' || e.defaultPrevented || stack[stack.length - 1] !== token) return;
-      const items = getFocusableElements(container);
+      const items = tabStops(getFocusableElements(container));
       const current = document.activeElement as HTMLElement | null;
       if (!items.length) {
         e.preventDefault();
