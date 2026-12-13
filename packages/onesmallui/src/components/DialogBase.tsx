@@ -15,6 +15,7 @@ import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useLatestRef } from '../hooks/useLatestRef';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { useTransition } from '../hooks/useTransition';
+import { pushModal, removeModal } from '../utils/modalStack';
 
 export type OverlayAppearance = 'default' | 'dark' | 'translucent';
 export type Backdrop = boolean | 'static';
@@ -105,6 +106,14 @@ export function useDialogLifecycle({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, modal, state]);
+
+  // While a modal is open, toasts and announcements render inside it (the rest of the page is inert).
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog || !open || !modal) return;
+    pushModal(dialog);
+    return () => removeModal(dialog);
+  }, [open, modal]);
 
   // Tab and Shift+Tab wrap inside modal dialogs, also where showModal() is unavailable.
   // Declared after the open effect, so the dialog is open before the trap starts.

@@ -7,13 +7,16 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type HTMLAttributes,
   type ReactNode,
 } from 'react';
+import { createPortal } from 'react-dom';
 import { AnnouncerProvider, textContent, useAnnouncer, useHasAnnouncer } from '../hooks/useAnnouncer';
 import { useLatestRef } from '../hooks/useLatestRef';
 import { useTransition } from '../hooks/useTransition';
 import { cx } from '../utils/cx';
+import { subscribeModals, topModal } from '../utils/modalStack';
 import { cls } from '../utils/prefix';
 import { CloseButton } from './CloseButton';
 import { appearanceProps, EXIT_MS, type OverlayAppearance } from './DialogBase';
@@ -313,10 +316,15 @@ function ToastHost({
   );
 
   const value = useMemo(() => ({ toast, dismiss, dismissAll }), [toast, dismiss, dismissAll]);
+  // showModal() makes everything outside the top modal inert, so while one is open the
+  // viewport renders inside it, where its toasts can be seen, clicked and reached by keyboard.
+  const modal = useSyncExternalStore(subscribeModals, topModal, () => null);
+  const inModal = (viewport: ReactNode) => (modal && placement !== 'inline' ? createPortal(viewport, modal) : viewport);
 
   return (
     <ToastContext.Provider value={value}>
       {children}
+      {inModal(
       <section className={cls('toast-viewport')} data-placement={normalize(placement)} aria-label={label}>
         <ol className={cls('toast-viewport__list')}>
           {toasts.map(({ id, leaving, content, ...t }) => (
@@ -325,7 +333,8 @@ function ToastHost({
             </ToastItem>
           ))}
         </ol>
-      </section>
+      </section>,
+      )}
     </ToastContext.Provider>
   );
 }
