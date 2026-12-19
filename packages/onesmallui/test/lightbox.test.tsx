@@ -491,17 +491,17 @@ describe('Lightbox', () => {
     size(stage(), 800, 600, 'client');
     await user.keyboard('+');
     await user.keyboard('+');
-    expect(img().style.transform).toBe('translate3d(0px, 0px, 0) scale(2)');
+    expect(img().style.transform).toBe('translate3d(0px, 0px, 0px) scale(2)');
     await user.keyboard('{ArrowLeft}');
-    expect(img().style.transform).toBe('translate3d(48px, 0px, 0) scale(2)');
+    expect(img().style.transform).toBe('translate3d(48px, 0px, 0px) scale(2)');
     expect(counter()).toBe('1 of 4');
     await user.keyboard('{ArrowUp}{ArrowUp}');
-    expect(img().style.transform).toBe('translate3d(48px, 96px, 0) scale(2)');
+    expect(img().style.transform).toBe('translate3d(48px, 96px, 0px) scale(2)');
     await user.keyboard('{ArrowRight}{ArrowRight}{ArrowDown}');
-    expect(img().style.transform).toBe('translate3d(-48px, 48px, 0) scale(2)');
+    expect(img().style.transform).toBe('translate3d(-48px, 48px, 0px) scale(2)');
     // Clamped: at 2× an 800px image can move 400px each way.
     for (let i = 0; i < 12; i++) await user.keyboard('{ArrowRight}');
-    expect(img().style.transform).toBe('translate3d(-400px, 48px, 0) scale(2)');
+    expect(img().style.transform).toBe('translate3d(-400px, 48px, 0px) scale(2)');
     expect(counter()).toBe('1 of 4');
     // Home/End still navigate, and a new image starts unzoomed.
     await user.keyboard('{End}');
@@ -549,7 +549,7 @@ describe('Lightbox', () => {
     pointer('pointerDown', stage(), { x: 200, y: 200 });
     pointer('pointerMove', stage(), { x: 260, y: 170 });
     expect(stage()).toHaveAttribute('data-gesture');
-    expect(img().style.transform).toMatch(/translate3d\(-?\d+(\.\d+)?px, -?\d+(\.\d+)?px, 0\) scale\(2\)/);
+    expect(img().style.transform).toMatch(/translate3d\(-?\d+(\.\d+)?px, -?\d+(\.\d+)?px, 0px\) scale\(2\)/);
     const before = img().style.transform;
     pointer('pointerMove', stage(), { x: 300, y: 170 });
     expect(img().style.transform).not.toBe(before);
