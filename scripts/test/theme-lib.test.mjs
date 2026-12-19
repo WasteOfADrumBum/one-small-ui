@@ -266,7 +266,7 @@ test('package bin: `npx @onesmall/ui theme` runs the same generator from the pub
 
   const help = spawnSync(process.execPath, [bin, '--help'], { encoding: 'utf8' });
   assert.equal(help.status, 0);
-  assert.match(help.stdout, new RegExp(`@onesmall/ui ${pkg.version.replace(/\./g, '\\.')} command line`));
+  assert.ok(help.stdout.startsWith(`@onesmall/ui ${pkg.version} command line`), help.stdout);
   assert.match(help.stdout, /theme {2,}Generate a company theme/);
   const themeHelp = spawnSync(process.execPath, [bin, 'theme', '--help'], { encoding: 'utf8' });
   assert.equal(themeHelp.status, 0);
