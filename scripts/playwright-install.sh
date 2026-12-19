@@ -199,7 +199,10 @@ hand_cache_back() {
 
 configure_apt() {
   local archives="${HOME}/.cache/playwright-apt"
-  sudo mkdir -p "${archives}/partial"
+  # Create the directories as the runner user. On a fresh runner with both caches missed (any new Playwright
+  # version), ~/.cache does not exist yet; a sudo mkdir -p would create it owned by root, and the browser
+  # download that follows fails with "EACCES: permission denied, mkdir ~/.cache/ms-playwright" (PR #74).
+  mkdir -p "${HOME}/.cache/ms-playwright" "${archives}/partial" 2>/dev/null || sudo mkdir -p "${archives}/partial"
   # The image points apt at a regional mirror that has trickled these installs.
   # archive.ubuntu.com is the mirror that stayed usable for the same packages.
   if [ -f /etc/apt/apt-mirrors.txt ]; then
