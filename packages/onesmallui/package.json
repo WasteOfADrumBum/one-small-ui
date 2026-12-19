@@ -27,6 +27,9 @@
     "url": "https://github.com/WasteOfADrumBum/one-small-ui/issues"
   },
   "type": "module",
+  "bin": {
+    "onesmallui": "./cli/onesmallui.mjs"
+  },
   "sideEffects": [
     "*.css",
     "*.scss"
@@ -78,6 +81,7 @@
     "scss",
     "tokens",
     "agent",
+    "cli",
     "CHANGELOG.md"
   ],
   "scripts": {

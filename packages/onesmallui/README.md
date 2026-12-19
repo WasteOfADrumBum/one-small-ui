@@ -163,6 +163,17 @@ Or compile the Sass with your own variables:
 Color tokens live in `tokens/themes.json` (published as `@onesmall/ui/tokens.json`); the build checks every
 text and UI pair against WCAG AAA (7:1 text, 3:1 boundaries).
 
+For your own brand, generate a complete, checked theme from a few colors (Node 18 or newer, no install step):
+
+```bash
+npx @onesmall/ui theme --primary '#0c5d56' --out src/theme
+```
+
+It derives every related token for light and dark, checks the same contrast pairs (it never replaces a color you
+passed; it offers the nearest passing one), and writes `themes.json`, `theme.css` and `_theme.scss`. Import
+`theme.css` after `@onesmall/ui/styles.css`, or pass the Sass maps to `@onesmall/ui/scss`. `--strict` exits non-zero
+while any pair fails; `npx @onesmall/ui theme --help` lists every option.
+
 ## Accessibility
 
 Components follow the WAI-ARIA Authoring Practices patterns, work with keyboard alone, show a visible focus
