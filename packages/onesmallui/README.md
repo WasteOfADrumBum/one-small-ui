@@ -62,9 +62,44 @@ export function App() {
 | --- | --- |
 | `@onesmall/ui` | React components, hooks and helpers (ESM `import` and CommonJS `require`, with types) |
 | `@onesmall/ui/styles.css` | Compiled CSS (also `styles.min.css`) |
+| `@onesmall/ui/icons` | The icon set on its own (ESM and CommonJS, with types), for apps that only want icons |
 | `@onesmall/ui/dom` | Vanilla data-attribute controls for plain HTML, no React |
 | `@onesmall/ui/scss` | Sass entry, for overriding variables |
+| `@onesmall/ui/scss/*` | Any Sass file by its path, e.g. `@onesmall/ui/scss/abstracts` (tools only, no CSS output) or `@onesmall/ui/scss/components/_button.scss` (see "Smaller CSS" below) |
 | `@onesmall/ui/tokens.json` | Color tokens for both themes |
+| `@onesmall/ui/agent/SKILL.md` | Instructions for AI coding agents that use the library |
+
+`/scss/*` maps paths literally, so name Sass files in full, as the recipe below does. Named imports from `@onesmall/ui` tree-shake, so JavaScript is already
+per-component (a Button costs about 2 KB); CSS is the part to trim.
+
+### Smaller CSS: load only what you use
+
+`styles.css` holds every component, about 52 KB gzipped. With Sass you can compile only the parts a page needs.
+This recipe keeps the library's cascade layers (so your own unlayered CSS still wins, as with the full stylesheet),
+the theme tokens, the reset, one component, and the forced-colors rules that keep states visible in Windows High
+Contrast:
+
+```scss
+@use 'sass:meta';
+@layer os.tokens, os.reset, os.base, os.components, os.utilities;
+@layer os.tokens { @include meta.load-css('@onesmall/ui/scss/themes/index.scss'); }
+@layer os.reset { @include meta.load-css('@onesmall/ui/scss/base/_reset.scss'); }
+@layer os.components {
+  @include meta.load-css('@onesmall/ui/scss/components/_button.scss');
+  @include meta.load-css('@onesmall/ui/scss/components/_forced-colors.scss');
+}
+```
+
+Compile with `node_modules` on the load path (`sass --load-path=node_modules app.scss app.css`, or your
+bundler's Sass `loadPaths`). Tokens, reset and Button alone came to about 23 KB (5 KB gzipped) against 356 KB
+(52 KB gzipped) for the full Sass entry. The consumer smoke compiles this exact recipe on every CI run and fails
+if it stops building, leaves the layers, or grows past a quarter of the full stylesheet.
+
+Limits, so you can decide: add `components/_<name>.scss` for each component you render, plus what it leans on
+(`base/_animations.scss` for spinners, fades and loading states; `components/_icon.scss` for icon sizing;
+`components/_overlay.scss`, `_floating.scss` and `_transition.scss` for dialogs, popovers and menus). There is no
+per-component list of those dependencies yet, and visual parity with the full stylesheet is not tested for partial
+builds, so check each page by eye. When in doubt, use `styles.css`.
 
 ## Components
 
