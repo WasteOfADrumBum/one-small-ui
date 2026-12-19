@@ -36,7 +36,8 @@ All notable changes to `@onesmall/ui` are documented here. This project follows
 
 ### Changed
 
-- Tests run on jsdom 30 (dev dependency only).
+- Tests run on jsdom 31 (dev dependency only). `Lightbox` now writes its zoom transform as `translate3d(Xpx, Ypx, 0px)`
+  (same rendering), which is how browsers and jsdom 31 serialize it.
 
 ## [0.6.1] - 2026-11-03
 
