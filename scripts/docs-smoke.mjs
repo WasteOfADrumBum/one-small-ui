@@ -67,6 +67,10 @@ check(missing.status === 404, `a missing file returns 404 (${missing.status})`);
 for (const path of ['/llms.txt', '/components.json']) {
   const r = await get(path);
   check(r.status === 200, `${path} is served (${r.status})`);
+  if (path === '/llms.txt') {
+    const text = await r.text();
+    check(text.includes('https://ui.onesmall.company/') && !text.includes('vercel.app'), 'llms.txt links only to the canonical host');
+  }
 }
 
 // ---------- In the browser ----------

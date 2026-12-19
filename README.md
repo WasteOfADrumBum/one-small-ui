@@ -50,4 +50,6 @@ npm publish -w @onesmall/ui
 
 `prepublishOnly` runs typecheck, lint, tests and the build first; `publishConfig.access` is `public`.
 
-The docs site deploys to https://one-small-ui.vercel.app from `apps/docs/dist` (see `vercel.json`).
+The docs site deploys from `apps/docs/dist` (see `vercel.json`) to its one canonical host, https://ui.onesmall.company.
+The project's production alias, `one-small-ui.vercel.app`, answers a 308 redirect to the same path and query there; preview
+URLs are not redirected.

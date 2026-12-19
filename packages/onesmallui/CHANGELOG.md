@@ -37,6 +37,8 @@ All notable changes to `@onesmall/ui` are documented here. This project follows
 ### Changed
 
 - Tests run on jsdom 30 (dev dependency only).
+- Docs live at one canonical host, https://ui.onesmall.company: `agent/SKILL.md`, the README, `llms.txt`,
+  `llms-full.txt` and `components.json` links now use it, and `one-small-ui.vercel.app` redirects there.
 
 ## [0.6.1] - 2026-11-03
 
