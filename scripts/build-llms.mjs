@@ -9,7 +9,7 @@ import { createServer } from 'vite';
 
 const docsRoot = fileURLToPath(new URL('../apps/docs/', import.meta.url));
 const out = `${docsRoot}dist/`;
-const site = 'https://one-small-ui.vercel.app';
+const site = 'https://ui.onesmall.company';
 if (!existsSync(out)) throw new Error('Build the docs first.');
 
 const server = await createServer({ root: docsRoot, configFile: `${docsRoot}vite.config.ts`, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
