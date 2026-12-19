@@ -27,6 +27,8 @@ All notable changes to `@onesmall/ui` are documented here. This project follows
   `TargetIcon` and `UndoIcon`: 23 original glyphs on the same 24×24 stroked grid, for app shells and task
   managers (navigation, accounts, reports, history). `UndoIcon` is `RefreshIcon` mirrored. The set now has 70
   icons.
+- Docs: the README lists every subpath (`/icons`, `/scss/*`, `/agent/SKILL.md`) and a partial-Sass recipe for
+  smaller CSS that keeps the `os.*` cascade layers; the consumer smoke compiles that recipe.
 
 ### Fixed
 

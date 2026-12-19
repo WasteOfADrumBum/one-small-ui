@@ -88,7 +88,9 @@ download cost, not a runtime cost.
 
 **Gap.**
 
-- The package README's entry-point table omits `/icons`, `/scss/*` and `/agent/SKILL.md`.
+- Done: the package README's entry-point table lists `/icons`, `/scss/*` and `/agent/SKILL.md`, and documents a
+  layered partial-Sass recipe (tokens, reset, Button, forced colors) that `test:consumer` compiles on every run.
+  Per-component Sass entries are still open (below).
 - `@onesmall/ui/scss/themes` without the file name fails to resolve, because `./scss/*` maps paths literally.
 - There is no documented list of which partials each component needs (icon sizing, overlay offsets,
   floating, transition, forced-colors), and cascade layers are lost when partials are loaded directly.
