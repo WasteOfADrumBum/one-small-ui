@@ -7,6 +7,7 @@ export { ArrowUpIcon } from './ArrowUpIcon';
 export { BarChartIcon } from './BarChartIcon';
 export { BookOpenIcon } from './BookOpenIcon';
 export { BotIcon } from './BotIcon';
+export { BotOffIcon } from './BotOffIcon';
 export { BriefcaseIcon } from './BriefcaseIcon';
 export { CalendarIcon } from './CalendarIcon';
 export { CalendarCheckIcon } from './CalendarCheckIcon';

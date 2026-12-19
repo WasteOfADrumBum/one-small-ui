@@ -33,9 +33,9 @@ describe('Icons', () => {
     expect(container.querySelector('svg')).toHaveAttribute('data-spin', '');
     expect(createIcon('Dot', <circle cx="12" cy="12" r="2" />).displayName).toBe('DotIcon');
     const names = Object.keys(Icons).filter((k) => /^[A-Z]\w+Icon$/.test(k));
-    expect(names).toHaveLength(70);
+    expect(names).toHaveLength(71);
     const appIcons = [
-      'BarChartIcon', 'BookOpenIcon', 'BotIcon', 'BriefcaseIcon', 'CalendarCheckIcon', 'FolderIcon', 'GaugeIcon',
+      'BarChartIcon', 'BookOpenIcon', 'BotIcon', 'BotOffIcon', 'BriefcaseIcon', 'CalendarCheckIcon', 'FolderIcon', 'GaugeIcon',
       'GraduationCapIcon', 'HistoryIcon', 'KeyIcon', 'LaptopIcon', 'LayoutDashboardIcon', 'ListChecksIcon', 'LockIcon',
       'LogOutIcon', 'MailIcon', 'NotebookIcon', 'PaletteIcon', 'PanelLeftIcon', 'PlusCircleIcon', 'SaveIcon',
       'TargetIcon', 'UndoIcon',
