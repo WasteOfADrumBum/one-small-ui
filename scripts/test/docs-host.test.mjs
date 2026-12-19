@@ -8,7 +8,8 @@ import { test } from 'node:test';
 
 const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 const vercel = JSON.parse(read('vercel.json'));
-const CANONICAL = 'https://ui.onesmall.company';
+const CANONICAL_HOST = 'ui.onesmall.company';
+const CANONICAL = `https://${CANONICAL_HOST}`;
 
 /** Vercel's `has` host condition compares the request's host name with the value. */
 function redirectFor(host, path, search = '') {
@@ -38,8 +39,11 @@ test('the canonical host and preview deployments are not redirected', () => {
   }
 });
 
+/** The host of every absolute http(s) URL written in a text. */
+const hostsIn = (text) => [...text.matchAll(/https?:\/\/[^\s)'"`<>\]]+/g)].map((m) => new URL(m[0]).host);
+
 test('every docs pointer uses the canonical host', () => {
-  assert.equal(JSON.parse(read('packages/onesmallui/package.json')).homepage, CANONICAL);
+  assert.equal(new URL(JSON.parse(read('packages/onesmallui/package.json')).homepage).host, CANONICAL_HOST);
   for (const file of [
     'packages/onesmallui/agent/SKILL.md',
     'packages/onesmallui/README.md',
@@ -47,8 +51,8 @@ test('every docs pointer uses the canonical host', () => {
     'apps/docs/src/docs/ai-agents.ts',
     'apps/docs/index.html',
   ]) {
-    const text = read(file);
-    assert.ok(text.includes(CANONICAL), `${file} names ${CANONICAL}`);
-    assert.ok(!text.includes('one-small-ui.vercel.app'), `${file} still points at one-small-ui.vercel.app`);
+    const hosts = hostsIn(read(file));
+    assert.ok(hosts.includes(CANONICAL_HOST), `${file} names ${CANONICAL_HOST}`);
+    assert.ok(!hosts.some((h) => h.endsWith('.vercel.app')), `${file} still points at a vercel.app host`);
   }
 });

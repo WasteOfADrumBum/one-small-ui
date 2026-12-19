@@ -68,8 +68,8 @@ for (const path of ['/llms.txt', '/components.json']) {
   const r = await get(path);
   check(r.status === 200, `${path} is served (${r.status})`);
   if (path === '/llms.txt') {
-    const text = await r.text();
-    check(text.includes('https://ui.onesmall.company/') && !text.includes('vercel.app'), 'llms.txt links only to the canonical host');
+    const hosts = [...(await r.text()).matchAll(/https?:\/\/[^\s)]+/g)].map((m) => new URL(m[0]).host);
+    check(hosts.length > 0 && hosts.every((host) => host === 'ui.onesmall.company'), 'llms.txt links only to the canonical host (ui.onesmall.company)');
   }
 }
 
