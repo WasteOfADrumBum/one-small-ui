@@ -239,3 +239,44 @@ test('CLI: writes the three files, --strict exits 1 on failures, bad input exits
   const unknown = spawnSync(process.execPath, [SCRIPT, '--primray', '#0c5d56'], { encoding: 'utf8' });
   assert.equal(unknown.status, 2);
 });
+
+test('package bin: `npx @onesmall/ui theme` runs the same generator from the published files', () => {
+  const pkgDir = fileURLToPath(new URL('../../packages/onesmallui/', import.meta.url));
+  const pkg = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf8'));
+  // One bin, so `npx @onesmall/ui` runs it whatever its name; it and everything it imports ship in `files`.
+  assert.deepEqual(Object.keys(pkg.bin), ['onesmallui']);
+  const bin = join(pkgDir, pkg.bin.onesmallui);
+  assert.ok(pkg.files.includes('cli') && pkg.files.includes('tokens'), 'cli/ and tokens/ are published');
+  assert.match(readFileSync(bin, 'utf8'), /^#!\/usr\/bin\/env node\n/);
+  // The generator reads the token file shipped beside it, not the repository's scripts.
+  for (const f of ['onesmallui.mjs', 'theme.mjs', 'theme-lib.mjs', 'tokens-lib.mjs']) {
+    const specifiers = [...readFileSync(join(pkgDir, 'cli', f), 'utf8').matchAll(/^\s*(?:import|export)\b[^'";]*\bfrom\s+'([^']+)'/gm)].map((m) => m[1]);
+    assert.ok(specifiers.length > 0, f);
+    for (const s of specifiers) assert.match(s, /^(node:|\.\/)/, `${f} imports only Node built-ins and files beside it, not ${s}`);
+  }
+
+  const out = join(tmp, 'bin');
+  const viaBin = spawnSync(process.execPath, [bin, 'theme', '--primary', '#0c5d56', '--out', out, '--strict'], { encoding: 'utf8' });
+  assert.equal(viaBin.status, 0, viaBin.stderr);
+  const viaScript = spawnSync(process.execPath, [SCRIPT, '--primary', '#0c5d56', '--out', join(tmp, 'script')], { encoding: 'utf8' });
+  assert.equal(viaScript.status, 0, viaScript.stderr);
+  for (const f of ['themes.json', 'theme.css', '_theme.scss']) {
+    assert.equal(readFileSync(join(out, f), 'utf8'), readFileSync(join(tmp, 'script', f), 'utf8'), f);
+  }
+
+  const help = spawnSync(process.execPath, [bin, '--help'], { encoding: 'utf8' });
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, new RegExp(`@onesmall/ui ${pkg.version.replace(/\./g, '\\.')} command line`));
+  assert.match(help.stdout, /theme {2,}Generate a company theme/);
+  const themeHelp = spawnSync(process.execPath, [bin, 'theme', '--help'], { encoding: 'utf8' });
+  assert.equal(themeHelp.status, 0);
+  assert.match(themeHelp.stdout, /--primary <hex>/);
+  const version = spawnSync(process.execPath, [bin, '--version'], { encoding: 'utf8' });
+  assert.equal(version.stdout.trim(), pkg.version);
+  const unknown = spawnSync(process.execPath, [bin, 'themes'], { encoding: 'utf8' });
+  assert.equal(unknown.status, 2);
+  assert.match(unknown.stderr, /unknown command "themes"/);
+  const bad = spawnSync(process.execPath, [bin, 'theme', '--primary', 'teal'], { encoding: 'utf8' });
+  assert.equal(bad.status, 2);
+  assert.match(bad.stderr, /^onesmallui theme: .*not a hex color/);
+});

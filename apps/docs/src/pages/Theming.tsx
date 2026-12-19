@@ -197,12 +197,13 @@ export function Theming() {
         modes. The theme generator starts from your brand colors instead: it derives every related token for light and
         dark, keeps the library&apos;s status colors, surfaces and text unless you override them, and checks the result
         with the same pair list as <code>npm run check:contrast</code>, plus primary, secondary and accent at 3:1 on
-        every surface. It has no dependencies and runs from a clone of this repository.
+        every surface. It ships in the package from 0.6.1 as <code>npx @onesmall/ui theme</code> and needs nothing but
+        Node 18 or newer; in a clone of this repository, <code>npm run theme:generate --</code> runs the same code.
       </p>
       <Code
         language="bash"
         title="Terminal"
-        code={`npm run theme:generate -- \\
+        code={`npx @onesmall/ui theme \\
   --primary '#0c5d56' --secondary '#92310a' --accent '#9333ea' \\
   --out src/theme
 
@@ -233,7 +234,7 @@ Result: 1 pair(s) fail. This theme does not meet the contrast targets yet.`}
         <code>theme.css</code> with <code>[data-os-theme="light"]</code> and <code>[data-os-theme="dark"]</code> blocks,
         and <code>_theme.scss</code> with <code>$theme-light</code> and <code>$theme-dark</code> maps. Use the CSS or the
         Sass, not both. After editing <code>themes.json</code>, run{' '}
-        <code>npm run theme:generate -- --from src/theme/themes.json --out src/theme</code> to check it again and rewrite
+        <code>npx @onesmall/ui theme --from src/theme/themes.json --out src/theme</code> to check it again and rewrite
         the CSS and Sass. Add <code>--strict</code> in CI to exit with an error while any pair fails.
       </p>
       <Code language="tsx" title="main.tsx" code={`import '@onesmall/ui/styles.css';\nimport './theme/theme.css'; // after the library`} />

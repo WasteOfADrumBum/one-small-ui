@@ -69,12 +69,15 @@ Standing rules from the maintainer for every session:
 - The single token file is `packages/onesmallui/tokens/themes.json` (published as `@onesmall/ui/tokens.json`).
   Theme palettes are its top-level keys, and `motion` is a reserved non-theme key with `duration` (ms:
   fast, base, slow) and `easing` (standard, enter, exit).
-- Read it only through `scripts/tokens-lib.mjs` (`readTokens()` / `splitTokens()`), which drops reserved
+- Read it only through `tokens-lib.mjs` (`packages/onesmallui/cli/tokens-lib.mjs`, re-exported as
+  `scripts/tokens-lib.mjs`; `readTokens()` / `splitTokens()`), which drops reserved
   keys from the themes. `build-tokens.mjs` generates `scss/abstracts/_themes.scss`, `_motion.scss` and
   `src/tokens.ts` (`themes`, `motion`). `check-contrast.mjs` checks themes only. `test/tokens.test.tsx`
   guards this.
 - The contrast pair list is `CONTRAST_PAIRS` in `tokens-lib.mjs`, shared by `check-contrast.mjs` and the company
-  theme generator (`generate-theme.mjs`, logic in `theme-lib.mjs`, tests in `scripts/test/theme-lib.test.mjs`).
+  theme generator (`packages/onesmallui/cli/theme.mjs`, shipped as `npx @onesmall/ui theme` and run in the repo by
+  `npm run theme:generate`; logic in `cli/theme-lib.mjs`; tests in `scripts/test/theme-lib.test.mjs`). The `cli/`
+  files ship in the package, so they import only Node built-ins and each other.
   Change pairs there only. The generator never replaces a color the caller passed; it suggests one instead.
 - In SCSS use `dur('fast'|'base'|'slow'|'slower')` and `ease('standard'|'enter'|'exit'|'emphasized')`. In TS,
   use `motion.duration.*`. Never hardcode durations.
