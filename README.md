@@ -38,6 +38,13 @@ For a company theme on top of the library, `npm run theme:generate -- --primary 
 every related token from brand colors, checks the same pairs, and writes `themes.json`, `theme.css` and
 `_theme.scss` (`--help` lists the options; see "Generate a company theme" on the Theming docs page).
 
+## Security and repository protection
+
+- Reporting a vulnerability: [SECURITY.md](SECURITY.md).
+- [`.github/rulesets/main.json`](.github/rulesets/main.json) mirrors the active "Protect main" ruleset (pull request
+  required, **CI gate** required and up to date, no force push or deletion, no bypass list). If it is ever lost,
+  re-create it at https://github.com/WasteOfADrumBum/one-small-ui/settings/rules (New ruleset > Import a ruleset).
+
 ## Publish to npm
 
 Maintainer only. Follow [docs/RELEASING.md](docs/RELEASING.md): version bump, checks, tarball checksum, dry run,
