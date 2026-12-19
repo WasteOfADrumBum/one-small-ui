@@ -1,6 +1,6 @@
 import type { ComponentDoc } from '../site/docTypes';
 
-const site = 'https://one-small-ui.vercel.app';
+const site = 'https://ui.onesmall.company';
 
 const doc: ComponentDoc = {
   slug: 'ai-agents',

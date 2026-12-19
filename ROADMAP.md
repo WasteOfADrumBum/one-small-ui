@@ -158,9 +158,9 @@ both modes, and gets no warning when a pair fails.
   `usePrefersReducedMotion` → `useReducedMotion`).
 - It has no selective-import or theme-generation instructions, and no copy-paste prompts.
 - `components.json` has no `deprecated` or `useInstead` fields.
-- SKILL.md links to `one-small-ui.vercel.app` while the package `homepage` is `ui.onesmall.company`. The live
-  machine-readable files could not be fetched from this session (proxy 403), so whether they match 0.6.0 is
-  unchecked.
+- Done: SKILL.md, `llms.txt`, `llms-full.txt`, the AI agents docs page, both READMEs and the package `homepage` all
+  use `ui.onesmall.company`, and `vercel.json` redirects `one-small-ui.vercel.app` there (308, path and query kept).
+  Whether the live machine-readable files match 0.6.0 is still unchecked from this session (proxy 403).
 - Nothing tests that following SKILL.md produces a working app.
 
 **Acceptance criteria:**
@@ -173,4 +173,4 @@ both modes, and gets no warning when a pair fails.
   generate a company theme), each backed by an example app under `examples/`.
 - CI builds those example apps from the packed tarball in `test:consumer`, and type-checks every TSX snippet
   in SKILL.md, so the instructions can't drift from the API.
-- One canonical docs host, used by SKILL.md, `llms.txt` and `homepage`.
+- One canonical docs host, used by SKILL.md, `llms.txt` and `homepage` (done: `ui.onesmall.company`).
