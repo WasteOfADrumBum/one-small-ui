@@ -38,6 +38,13 @@ For a company theme on top of the library, `npm run theme:generate -- --primary 
 every related token from brand colors, checks the same pairs, and writes `themes.json`, `theme.css` and
 `_theme.scss` (`--help` lists the options; see "Generate a company theme" on the Theming docs page).
 
+## Security and repository protection
+
+- Reporting a vulnerability: [SECURITY.md](SECURITY.md).
+- [`.github/rulesets/main.json`](.github/rulesets/main.json) mirrors the active "Protect main" ruleset (pull request
+  required, **CI gate** required and up to date, no force push or deletion, no bypass list). If it is ever lost,
+  re-create it at https://github.com/WasteOfADrumBum/one-small-ui/settings/rules (New ruleset > Import a ruleset).
+
 ## Publish to npm
 
 Maintainer only. Follow [docs/RELEASING.md](docs/RELEASING.md): version bump, checks, tarball checksum, dry run,
@@ -50,4 +57,6 @@ npm publish -w @onesmall/ui
 
 `prepublishOnly` runs typecheck, lint, tests and the build first; `publishConfig.access` is `public`.
 
-The docs site deploys to https://one-small-ui.vercel.app from `apps/docs/dist` (see `vercel.json`).
+The docs site deploys from `apps/docs/dist` (see `vercel.json`) to its one canonical host, https://ui.onesmall.company.
+The project's production alias, `one-small-ui.vercel.app`, answers a 308 redirect to the same path and query there; preview
+URLs are not redirected.

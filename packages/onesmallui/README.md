@@ -1,6 +1,6 @@
 # @onesmall/ui
 
-**[ui.onesmall.company](https://ui.onesmall.company)** · [Docs and live examples](https://one-small-ui.vercel.app) · [GitHub](https://github.com/WasteOfADrumBum/one-small-ui)
+**[ui.onesmall.company](https://ui.onesmall.company)**: docs and live examples · [GitHub](https://github.com/WasteOfADrumBum/one-small-ui)
 
 OneSmallUI (1SmUI): a futuristic, accessible component library for React, written in TypeScript and styled with SCSS.
 
@@ -90,7 +90,7 @@ export function App() {
 
 **Hooks:** `useControllableState`, `useDisclosure`, `useMediaQuery`, `useBreakpoint`, `useResponsiveValue`, `useCopyToClipboard`, `useDropZone`, `useFloating`, `useHotkeys`, `useSwipe`, `useToggler`, `usePasswordStrength`, `useCollapsible`, `useScrollSpy`, `useSidebar`, `useFieldControl`, `usePrefersReducedMotion` (deprecated alias of `useReducedMotion`)
 
-See the [docs](https://one-small-ui.vercel.app) for every prop and a live example of each.
+See the [docs](https://ui.onesmall.company) for every prop and a live example of each.
 
 ## Theming
 
