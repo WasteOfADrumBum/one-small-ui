@@ -447,7 +447,7 @@ export function Lightbox({
 
   // ---------- Render ----------
   const download = image?.download ? (typeof image.download === 'string' ? image.download : image.src) : undefined;
-  const transform = zoomed ? `translate3d(${zoom.x}px, ${zoom.y}px, 0) scale(${zoom.scale})` : undefined;
+  const transform = zoomed ? `translate3d(${zoom.x}px, ${zoom.y}px, 0px) scale(${zoom.scale})` : undefined;
 
   return (
     <Dialog

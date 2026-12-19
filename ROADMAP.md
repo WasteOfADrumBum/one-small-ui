@@ -88,7 +88,9 @@ download cost, not a runtime cost.
 
 **Gap.**
 
-- The package README's entry-point table omits `/icons`, `/scss/*` and `/agent/SKILL.md`.
+- Done: the package README's entry-point table lists `/icons`, `/scss/*` and `/agent/SKILL.md`, and documents a
+  layered partial-Sass recipe (tokens, reset, Button, forced colors) that `test:consumer` compiles on every run.
+  Per-component Sass entries are still open (below).
 - `@onesmall/ui/scss/themes` without the file name fails to resolve, because `./scss/*` maps paths literally.
 - There is no documented list of which partials each component needs (icon sizing, overlay offsets,
   floating, transition, forced-colors), and cascade layers are lost when partials are loaded directly.
@@ -104,11 +106,12 @@ download cost, not a runtime cost.
 
 ## 3. Company theme generation (P1)
 
-**Status: implemented** on branch `feat/theme-generator`, not yet released. `npm run theme:generate`
-(`scripts/generate-theme.mjs`, logic in `scripts/theme-lib.mjs`) meets the criteria below; the pair list moved to
-`scripts/tokens-lib.mjs`; fixtures and tests are in `scripts/test/`; the consumer smoke loads the generated CSS and
-Sass; the Theming docs page has "Generate a company theme". Still open: a package bin, so consumers can run it
-without cloning the repository.
+**Status: implemented**, not yet released (0.6.1). The generator ships in the package as the `onesmallui` bin,
+`npx @onesmall/ui theme` (`packages/onesmallui/cli/theme.mjs`, logic in `cli/theme-lib.mjs`, pair list in
+`cli/tokens-lib.mjs`); `npm run theme:generate` and the `scripts/*-lib.mjs` re-exports run the same code in the
+repository. It meets the criteria below; fixtures and tests are in `scripts/test/` (including the bin); the
+consumer smoke runs `npx @onesmall/ui theme` from the installed tarball and loads the generated CSS and Sass; the
+Theming docs page has "Generate a company theme".
 
 **Current capability.**
 

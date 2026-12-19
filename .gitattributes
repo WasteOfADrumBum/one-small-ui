@@ -1,2 +1,5 @@
 # The CSP in vercel.json pins the hash of the inline script in this file; keep its bytes identical on every OS.
 apps/docs/index.html text eol=lf
+
+# The package bin and the files it imports ship to npm; a CRLF shebang would break `npx @onesmall/ui` on Unix.
+packages/onesmallui/cli/*.mjs text eol=lf
