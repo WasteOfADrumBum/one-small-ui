@@ -27,12 +27,16 @@ All notable changes to `@onesmall/ui` are documented here. This project follows
   `TargetIcon` and `UndoIcon`: 23 original glyphs on the same 24×24 stroked grid, for app shells and task
   managers (navigation, accounts, reports, history). `UndoIcon` is `RefreshIcon` mirrored. The set now has 70
   icons.
+- Docs: the README lists every subpath (`/icons`, `/scss/*`, `/agent/SKILL.md`) and a partial-Sass recipe for
+  smaller CSS that keeps the `os.*` cascade layers; the consumer smoke compiles that recipe.
 
 ### Fixed
 
 - Accessible names: `SidebarItem` badges and the "(required)" text on `Field`, `Radio` and `Rating` labels now
   have a real space before them, so screen readers read "Messages 2 new" and "Service (required)" instead of
   running the words together. Found when jsdom 30 started computing names the way browsers do.
+- Docs links: the docs live at one canonical host, https://ui.onesmall.company: `agent/SKILL.md`, the README, `llms.txt`,
+  `llms-full.txt` and `components.json` links now use it, and `one-small-ui.vercel.app` redirects there.
 
 ### Changed
 

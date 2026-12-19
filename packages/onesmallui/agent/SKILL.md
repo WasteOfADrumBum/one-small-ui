@@ -5,8 +5,8 @@ description: Build React UIs with the OneSmallUI (1SmUI) component library — c
 
 # Using OneSmallUI (1SmUI)
 
-Full reference (every component, props table and example source): https://one-small-ui.vercel.app/llms-full.txt
-Index: https://one-small-ui.vercel.app/llms.txt · Structured data: https://one-small-ui.vercel.app/components.json
+Full reference (every component, props table and example source): https://ui.onesmall.company/llms-full.txt
+Index: https://ui.onesmall.company/llms.txt · Structured data: https://ui.onesmall.company/components.json
 
 ## Setup
 
