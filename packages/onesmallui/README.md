@@ -91,9 +91,10 @@ Contrast:
 ```
 
 Compile with `node_modules` on the load path (`sass --load-path=node_modules app.scss app.css`, or your
-bundler's Sass `loadPaths`). Tokens, reset and Button alone came to about 23 KB (5 KB gzipped) against 356 KB
-(52 KB gzipped) for the full Sass entry. The consumer smoke compiles this exact recipe on every CI run and fails
-if it stops building, leaves the layers, or grows past a quarter of the full stylesheet.
+bundler's Sass `loadPaths`). Compiled unminified, it came to 31.7 KiB (6.1 KiB gzipped) against 454.4 KiB
+(56.6 KiB gzipped) for the full Sass entry, about a ninth (consumer smoke, 2026-12-19). The consumer smoke compiles
+this exact recipe on every CI run, prints both sizes, and fails if it stops building, leaves the layers, or grows
+past a quarter of the full stylesheet.
 
 Limits, so you can decide: add `components/_<name>.scss` for each component you render, plus what it leans on
 (`base/_animations.scss` for spinners, fades and loading states; `components/_icon.scss` for icon sizing;
