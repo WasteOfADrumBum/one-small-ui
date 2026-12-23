@@ -65,7 +65,7 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.browser, ...globals.node, ...globals.vitest } },
   },
   {
-    files: ['*.{js,mjs,ts}'],
+    files: ['*.{js,mjs,ts}', 'cli/**/*.mjs'],
     languageOptions: { globals: { ...globals.node } },
   },
 );

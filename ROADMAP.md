@@ -88,7 +88,9 @@ download cost, not a runtime cost.
 
 **Gap.**
 
-- The package README's entry-point table omits `/icons`, `/scss/*` and `/agent/SKILL.md`.
+- Done: the package README's entry-point table lists `/icons`, `/scss/*` and `/agent/SKILL.md`, and documents a
+  layered partial-Sass recipe (tokens, reset, Button, forced colors) that `test:consumer` compiles on every run.
+  Per-component Sass entries are still open (below).
 - `@onesmall/ui/scss/themes` without the file name fails to resolve, because `./scss/*` maps paths literally.
 - There is no documented list of which partials each component needs (icon sizing, overlay offsets,
   floating, transition, forced-colors), and cascade layers are lost when partials are loaded directly.
@@ -104,11 +106,12 @@ download cost, not a runtime cost.
 
 ## 3. Company theme generation (P1)
 
-**Status: implemented** on branch `feat/theme-generator`, not yet released. `npm run theme:generate`
-(`scripts/generate-theme.mjs`, logic in `scripts/theme-lib.mjs`) meets the criteria below; the pair list moved to
-`scripts/tokens-lib.mjs`; fixtures and tests are in `scripts/test/`; the consumer smoke loads the generated CSS and
-Sass; the Theming docs page has "Generate a company theme". Still open: a package bin, so consumers can run it
-without cloning the repository.
+**Status: implemented**, not yet released (0.6.1). The generator ships in the package as the `onesmallui` bin,
+`npx @onesmall/ui theme` (`packages/onesmallui/cli/theme.mjs`, logic in `cli/theme-lib.mjs`, pair list in
+`cli/tokens-lib.mjs`); `npm run theme:generate` and the `scripts/*-lib.mjs` re-exports run the same code in the
+repository. It meets the criteria below; fixtures and tests are in `scripts/test/` (including the bin); the
+consumer smoke runs `npx @onesmall/ui theme` from the installed tarball and loads the generated CSS and Sass; the
+Theming docs page has "Generate a company theme".
 
 **Current capability.**
 
@@ -158,9 +161,9 @@ both modes, and gets no warning when a pair fails.
   `usePrefersReducedMotion` → `useReducedMotion`).
 - It has no selective-import or theme-generation instructions, and no copy-paste prompts.
 - `components.json` has no `deprecated` or `useInstead` fields.
-- SKILL.md links to `one-small-ui.vercel.app` while the package `homepage` is `ui.onesmall.company`. The live
-  machine-readable files could not be fetched from this session (proxy 403), so whether they match 0.6.0 is
-  unchecked.
+- Done: SKILL.md, `llms.txt`, `llms-full.txt`, the AI agents docs page, both READMEs and the package `homepage` all
+  use `ui.onesmall.company`, and `vercel.json` redirects `one-small-ui.vercel.app` there (308, path and query kept).
+  Whether the live machine-readable files match 0.6.0 is still unchecked from this session (proxy 403).
 - Nothing tests that following SKILL.md produces a working app.
 
 **Acceptance criteria:**
@@ -173,4 +176,4 @@ both modes, and gets no warning when a pair fails.
   generate a company theme), each backed by an example app under `examples/`.
 - CI builds those example apps from the packed tarball in `test:consumer`, and type-checks every TSX snippet
   in SKILL.md, so the instructions can't drift from the API.
-- One canonical docs host, used by SKILL.md, `llms.txt` and `homepage`.
+- One canonical docs host, used by SKILL.md, `llms.txt` and `homepage` (done: `ui.onesmall.company`).

@@ -4,6 +4,14 @@
   "buildCommand": "npm run build",
   "outputDirectory": "apps/docs/dist",
   "framework": null,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "one-small-ui.vercel.app" }],
+      "destination": "https://ui.onesmall.company/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

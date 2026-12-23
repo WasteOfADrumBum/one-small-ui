@@ -1,6 +1,6 @@
 # @onesmall/ui
 
-**[ui.onesmall.company](https://ui.onesmall.company)** · [Docs and live examples](https://one-small-ui.vercel.app) · [GitHub](https://github.com/WasteOfADrumBum/one-small-ui)
+**[ui.onesmall.company](https://ui.onesmall.company)**: docs and live examples · [GitHub](https://github.com/WasteOfADrumBum/one-small-ui)
 
 OneSmallUI (1SmUI): a futuristic, accessible component library for React, written in TypeScript and styled with SCSS.
 
@@ -62,9 +62,45 @@ export function App() {
 | --- | --- |
 | `@onesmall/ui` | React components, hooks and helpers (ESM `import` and CommonJS `require`, with types) |
 | `@onesmall/ui/styles.css` | Compiled CSS (also `styles.min.css`) |
+| `@onesmall/ui/icons` | The icon set on its own (ESM and CommonJS, with types), for apps that only want icons |
 | `@onesmall/ui/dom` | Vanilla data-attribute controls for plain HTML, no React |
 | `@onesmall/ui/scss` | Sass entry, for overriding variables |
+| `@onesmall/ui/scss/*` | Any Sass file by its path, e.g. `@onesmall/ui/scss/abstracts` (tools only, no CSS output) or `@onesmall/ui/scss/components/_button.scss` (see "Smaller CSS" below) |
 | `@onesmall/ui/tokens.json` | Color tokens for both themes |
+| `@onesmall/ui/agent/SKILL.md` | Instructions for AI coding agents that use the library |
+
+`/scss/*` maps paths literally, so name Sass files in full, as the recipe below does. Named imports from `@onesmall/ui` tree-shake, so JavaScript is already
+per-component (a Button costs about 2 KB); CSS is the part to trim.
+
+### Smaller CSS: load only what you use
+
+`styles.css` holds every component, about 52 KB gzipped. With Sass you can compile only the parts a page needs.
+This recipe keeps the library's cascade layers (so your own unlayered CSS still wins, as with the full stylesheet),
+the theme tokens, the reset, one component, and the forced-colors rules that keep states visible in Windows High
+Contrast:
+
+```scss
+@use 'sass:meta';
+@layer os.tokens, os.reset, os.base, os.components, os.utilities;
+@layer os.tokens { @include meta.load-css('@onesmall/ui/scss/themes/index.scss'); }
+@layer os.reset { @include meta.load-css('@onesmall/ui/scss/base/_reset.scss'); }
+@layer os.components {
+  @include meta.load-css('@onesmall/ui/scss/components/_button.scss');
+  @include meta.load-css('@onesmall/ui/scss/components/_forced-colors.scss');
+}
+```
+
+Compile with `node_modules` on the load path (`sass --load-path=node_modules app.scss app.css`, or your
+bundler's Sass `loadPaths`). Compiled unminified, it came to 31.7 KiB (6.1 KiB gzipped) against 454.4 KiB
+(56.6 KiB gzipped) for the full Sass entry, about a ninth (consumer smoke, 2026-12-19). The consumer smoke compiles
+this exact recipe on every CI run, prints both sizes, and fails if it stops building, leaves the layers, or grows
+past a quarter of the full stylesheet.
+
+Limits, so you can decide: add `components/_<name>.scss` for each component you render, plus what it leans on
+(`base/_animations.scss` for spinners, fades and loading states; `components/_icon.scss` for icon sizing;
+`components/_overlay.scss`, `_floating.scss` and `_transition.scss` for dialogs, popovers and menus). There is no
+per-component list of those dependencies yet, and visual parity with the full stylesheet is not tested for partial
+builds, so check each page by eye. When in doubt, use `styles.css`.
 
 ## Components
 
@@ -90,7 +126,7 @@ export function App() {
 
 **Hooks:** `useControllableState`, `useDisclosure`, `useMediaQuery`, `useBreakpoint`, `useResponsiveValue`, `useCopyToClipboard`, `useDropZone`, `useFloating`, `useHotkeys`, `useSwipe`, `useToggler`, `usePasswordStrength`, `useCollapsible`, `useScrollSpy`, `useSidebar`, `useFieldControl`, `usePrefersReducedMotion` (deprecated alias of `useReducedMotion`)
 
-See the [docs](https://one-small-ui.vercel.app) for every prop and a live example of each.
+See the [docs](https://ui.onesmall.company) for every prop and a live example of each.
 
 ## Theming
 
@@ -126,6 +162,17 @@ Or compile the Sass with your own variables:
 
 Color tokens live in `tokens/themes.json` (published as `@onesmall/ui/tokens.json`); the build checks every
 text and UI pair against WCAG AAA (7:1 text, 3:1 boundaries).
+
+For your own brand, generate a complete, checked theme from a few colors (Node 18 or newer, no install step):
+
+```bash
+npx @onesmall/ui theme --primary '#0c5d56' --out src/theme
+```
+
+It derives every related token for light and dark, checks the same contrast pairs (it never replaces a color you
+passed; it offers the nearest passing one), and writes `themes.json`, `theme.css` and `_theme.scss`. Import
+`theme.css` after `@onesmall/ui/styles.css`, or pass the Sass maps to `@onesmall/ui/scss`. `--strict` exits non-zero
+while any pair fails; `npx @onesmall/ui theme --help` lists every option.
 
 ## Accessibility
 

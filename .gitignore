@@ -7,3 +7,6 @@ coverage
 .claude/
 playwright-report
 artifacts
+
+# ModsPack reports (CI uploads them as an artifact)
+.modspack/reports/

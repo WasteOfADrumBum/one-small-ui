@@ -21,7 +21,7 @@
     "test:layout": "node scripts/layout-test.mjs",
     "test:consumer": "node scripts/consumer-smoke.mjs",
     "test:browsers": "node scripts/browser-compat.mjs",
-    "test:scripts": "node --test scripts/test/release-lib.test.mjs scripts/test/theme-lib.test.mjs scripts/test/playwright-install.test.mjs",
+    "test:scripts": "node --test scripts/test/release-lib.test.mjs scripts/test/theme-lib.test.mjs scripts/test/playwright-install.test.mjs scripts/test/docs-host.test.mjs",
     "test:docs-smoke": "node scripts/docs-smoke.mjs",
     "package:check": "node scripts/package-artifact.mjs",
     "audit:deps": "node scripts/audit-deps.mjs",
@@ -33,7 +33,8 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
     "axe-core": "^4.14.1",
-    "playwright": "^1.65.1",
+    "one-small-modspack": "^2.0.0",
+    "playwright": "^1.65.2",
     "publint": "0.3.25"
   },
   "overrides": {
