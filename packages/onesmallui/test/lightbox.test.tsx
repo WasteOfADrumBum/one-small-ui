@@ -561,6 +561,12 @@ describe('Lightbox', () => {
   });
 
   it('pinches to zoom with two pointers, clamped to 1×–maxZoom', () => {
+    // jsdom 31.3+ treats only the mouse (pointer id 1) as an active pointer, so
+    // setPointerCapture throws NotFoundError for the second touch. A real browser
+    // has both touches active. Stub capture for this multi-touch test only;
+    // recheck if jsdom starts tracking pointers from dispatched events.
+    vi.spyOn(Element.prototype, 'setPointerCapture').mockImplementation(() => {});
+    vi.spyOn(Element.prototype, 'releasePointerCapture').mockImplementation(() => {});
     render(<Viewer />);
     fireEvent.load(img());
     pointer('pointerDown', stage(), { x: 100, id: 1 });
