@@ -1,27 +1,27 @@
-<!-- generated from .engineering/state.json (revision 5) -->
+<!-- generated from .engineering/state.json (revision 6) -->
 
 # Handoff: one-small-ui
 
 Read this, then **verify against GitHub** (branch head, open PRs, CI) before continuing. Nothing below is independently verified.
 
-- Checkpoint: revision 5, `repair-schema-2026-11-12`, 2026-11-12T02:08:42Z by Claude Code
+- Checkpoint: revision 6, `handoff-refresh-2026-12-28`, 2026-12-28T16:14:09Z by Claude Code (claude-opus-5-5)
 - Written by: a local edit that the agent then pushed; confirm the branch head matches
 - Uncommitted work outside this checkpoint: **none**
 
 ## Continue with
 
-Read docs/ci-cd.md. CI/CD work is merged (acc4dbc). The dry run for 0.6.1 passed; a real publish needs the owner settings first. Never publish, tag or change dist-tags; the dry run is safe.
+Trust GitHub over this file. Context docs: docs/PRODUCT.md, docs/DESIGN.md, docs/SECURITY.md (threat model), .claude/skills/verify/SKILL.md. Protect main ruleset is active (checked 2026-12-28). Never publish, tag or change dist-tags from an agent session.
 
 ## Unfinished
 
-- Owner: main ruleset, npm-publish environment, npm trusted publisher
-- Owner provenance decision for 0.6.0 (acceptance record section E)
-- Owner: decide and run the 0.6.1 publication (not authorized for agents)
-- Optional: make Firefox/WebKit OS dependency install resilient to slow apt mirrors
+- Owner: npm trusted publisher and a protected npm-publish environment, then run Publish package with dry_run off for the release
+- Owner: provenance choice for 0.6.0 (docs/releases/0.6.0-acceptance.md section E)
+- Owner decisions in ROADMAP: source maps in the tarball (item 1), per-component Sass entries (item 2), ModsPack advisory to enforce
+- Page-block (Phase 5) scope needs an owner-written spec before any work
 
 ## Blockers
 
-- Branch protection and environment protection need the repository owner.
+- npm publish is owner-only
 
 ## Decisions
 
@@ -39,10 +39,6 @@ Read docs/ci-cd.md. CI/CD work is merged (acc4dbc). The dry run for 0.6.1 passed
 
 ## Unresolved decisions
 
-- release-provenance is not met for 0.6.0 (no npm attestation, unsigned tag); owner to choose option A, B or C in docs/releases/0.6.0-acceptance.md section E.
-- Hub registry still records 0.5.0 and releaseStatus not_started; needs an owner-approved registry PR.
-- Page-block (Phase 5) scope needs an owner-written spec before any work.
-- Scrollable Popover bodies without focusable content are not keyboard-scrollable in Safari (known limitation, documented).
-- main has no branch protection or ruleset; agent tools cannot configure it. Owner: ruleset requiring PRs and the CI gate check, no force push or deletion.
-- npm-publish environment protection and the npm trusted publisher (environment npm-publish) are owner settings; not verified.
-- [withheld: possible sensitive data]
+- release-provenance for 0.6.0: option A, B or C (owner, docs/releases/0.6.0-acceptance.md section E)
+- Page-block (Phase 5) scope needs an owner-written spec
+- Scrollable Popover bodies without focusable content are not keyboard-scrollable in Safari (known limitation, documented)
