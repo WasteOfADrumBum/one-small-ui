@@ -161,20 +161,6 @@ Standing rules from the maintainer for every session:
 
 <!-- one-small-engineering:continuity v1 -->
 
-## CI/CD (0.6.1)
-
-- `docs/ci-cd.md` is the reference. `main` is protected on one check, **CI gate**; when adding a CI job, add it
-  to the gate's `needs` and, if releases must require it, to `POLICY` in `scripts/release-verify.mjs`.
-- Pin every action to a full commit SHA with a version comment; pass inputs and matrix values to shell through
-  `env`, never `${{ }}` inside `run`; keep `persist-credentials: false` and per-job permissions.
-- The release workflow publishes only the tarball CI built for the exact candidate and checked by
-  `scripts/package-artifact.mjs`. Never rebuild-and-publish or consume PR artifacts in a privileged job.
-- Advisories fail `npm run audit:deps`; accept one only through `security/audit-exceptions.json` with an owner and
-  review date.
-- Library source may not use `dangerouslySetInnerHTML`, dynamic `innerHTML`, `eval` or `new Function` (ESLint).
-- Overlay behaviour that depends on the browser engine goes in the `compat` layout fixture and
-  `scripts/browser-compat.mjs` (run in Chromium, Firefox and WebKit).
-
 ## Engineering Hub continuity (v1)
 
 This project is governed by https://github.com/WasteOfADrumBum/one-small-engineering. The full contract is `standards/agent-continuity.md` there. In short:
@@ -188,7 +174,7 @@ This project is governed by https://github.com/WasteOfADrumBum/one-small-enginee
 
 <!-- one-small-engineering:ai-standards v1 -->
 
-## One Small AI Engineering Standards (policy 1.1.0)
+## One Small AI Engineering Standards (policy 1.2.0)
 
 Shared policies from One Small Engineering apply here. Full text: `.ai/shared/`. Project rules: `.ai/project.md` and any text in this file outside managed blocks.
 
@@ -256,6 +242,7 @@ Shared policies from One Small Engineering apply here. Full text: `.ai/shared/`.
 - Roles: Architect (assess, design, plan), Developer (build), QA (test, accessibility, regression), Reviewer (review, security, acceptance).
 - Parallel agents only on independent work, never on the same files; use worktrees or branches where supported, otherwise run the roles in sequence with the same checks.
 - No agent approves its own work. Hand off with done, remaining, branch and commit, checks and results, blockers and the next step; follow the project's continuity contract if it has one.
+- Keep the handoff current: any PR with a meaningful change (feature, fix, decision, new blocker or owner step) also refreshes the project's checkpoint, `.engineering/state.json`, which regenerates `.engineering/HANDOFF.md` and `STATUS.md`. Start every session by reading `.engineering/HANDOFF.md`. A repository without `.engineering/` gets the continuity install first.
 
 ### Persistent project learning (`.ai/shared/learning.md`)
 
