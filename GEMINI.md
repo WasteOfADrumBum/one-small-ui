@@ -13,7 +13,7 @@ This project is governed by https://github.com/WasteOfADrumBum/one-small-enginee
 
 <!-- one-small-engineering:ai-standards v1 -->
 
-## One Small AI Engineering Standards (policy 1.1.0)
+## One Small AI Engineering Standards (policy 1.3.0)
 
 Shared policies from One Small Engineering apply here. Full text: `.ai/shared/`. Project rules: `.ai/project.md` and any text in this file outside managed blocks.
 
@@ -81,6 +81,7 @@ Shared policies from One Small Engineering apply here. Full text: `.ai/shared/`.
 - Roles: Architect (assess, design, plan), Developer (build), QA (test, accessibility, regression), Reviewer (review, security, acceptance).
 - Parallel agents only on independent work, never on the same files; use worktrees or branches where supported, otherwise run the roles in sequence with the same checks.
 - No agent approves its own work. Hand off with done, remaining, branch and commit, checks and results, blockers and the next step; follow the project's continuity contract if it has one.
+- Keep the handoff current: any PR with a meaningful change (feature, fix, decision, new blocker or owner step) also refreshes the project's checkpoint, `.engineering/state.json`, which regenerates `.engineering/HANDOFF.md` and `STATUS.md`. Start every session by reading `.engineering/HANDOFF.md`. A repository without `.engineering/` gets the continuity install first.
 
 ### Persistent project learning (`.ai/shared/learning.md`)
 
@@ -96,6 +97,14 @@ Shared policies from One Small Engineering apply here. Full text: `.ai/shared/`.
 - In public repositories these docs are public: no secrets, environment values, internal hostnames or step-by-step details of an unfixed weakness. Report those privately instead.
 - If a doc is still a starter, is missing, or contradicts the code, say so, follow the code and the owner's instructions, and propose the doc fix.
 
-Before work in an area, read its full policy (`autonomy.md`, `security.md`, `architecture.md`, `code-quality.md`, `testing.md`, `accessibility.md`, `documentation.md`, `completion.md`, `collaboration.md`, `learning.md`, `project-context.md`). Do not edit `.ai/shared/` or this block; they are managed from One Small Engineering with `ose ai sync`.
+### AI provenance (who did what, and why) (`.ai/shared/provenance.md`)
+
+- Sign your own work so anyone can see which agent made, reviewed, approved, merged or reverted a change, and why. Use your agent id: `claude-duet`, `claude-code`, `chatgpt-codex`, `chatgpt`, `grok-bulma`, `copilot`, `gemini`, or `joshua` for the owner.
+- Commits you author end with trailers: `AI-Agent: <id>`, `AI-Role: made`, `AI-Reason: <one line, why>`, plus `AI-Task: <issue, PR or task>` when there is one. Keep them when squash-merging.
+- Every PR body has a `## Provenance` section, one line per agent action: `- <id> | <role> | <why> | <checked>`. Roles: `made`, `reviewed`, `approved`, `merged`, `reverted`. A reviewer, approver or merger adds its own line in its review or comment (or the PR body if it can edit it).
+- The PR's maker appends one line to `.engineering/PROVENANCE.md` in the same PR. It is append-only: never edit or remove earlier lines.
+- Record only what you did and what you actually checked. Never sign for another agent or for Joshua Small. Provenance is a record, not an approval: the autonomy and collaboration rules on reviewing and merging still decide who may do what.
+
+Before work in an area, read its full policy (`autonomy.md`, `security.md`, `architecture.md`, `code-quality.md`, `testing.md`, `accessibility.md`, `documentation.md`, `completion.md`, `collaboration.md`, `learning.md`, `project-context.md`, `provenance.md`). Do not edit `.ai/shared/` or this block; they are managed from One Small Engineering with `ose ai sync`.
 
 <!-- /one-small-engineering:ai-standards -->

@@ -1,39 +1,31 @@
 {
   "stateVersion": 1,
-  "revision": 5,
-  "checkpointId": "repair-schema-2026-11-12",
+  "revision": 7,
+  "checkpointId": "provenance-2026-12-28",
   "projectId": "one-small-ui",
   "repository": "https://github.com/WasteOfADrumBum/one-small-ui",
   "hub": "https://github.com/WasteOfADrumBum/one-small-engineering",
   "recorded": {
     "branch": "main",
-    "commit": "acc4dbcbc5ca386a7cb0ed4fffc9127cb19ed37c",
-    "recordedAt": "2026-11-12T02:08:42Z"
+    "commit": "f13103646bb225112011d49691fa15b8cf9d0e71",
+    "recordedAt": "2026-12-28T17:36:36Z"
   },
   "development": {
-    "milestone": "0.6.1 release candidate on main (unpublished); CI/CD hardening merged",
-    "activeTask": {
-      "id": "ci-cd-evidence",
-      "title": "Bring CI/CD to an evidence-backed standard (one consolidated PR)"
-    },
+    "milestone": "0.6.1 candidate on main, unpublished (npm latest is 0.6.0, checked 2026-12-28)",
+    "activeTask": null,
     "workingBranch": "main",
     "activePr": null,
     "lastCompleted": [
-      "Baseline: CI run https://github.com/WasteOfADrumBum/one-small-ui/actions/runs/41840159196 on ee62089 took 4m28s wall; Playwright (a11y) was the critical path; 8 independent builds; mutable action tags; publish.yml rebuilt the package and did not require browser CI",
-      "ci.yml: one build and pack per run (package artifact with sha256/sha512 manifest), CI gate check, concurrency, timeouts, SHA-pinned actions, Security job (audit-deps, npm audit signatures, actionlint, zizmor, gitleaks with sha256-verified downloads), Firefox and WebKit behaviour checks",
-      "publish.yml: exact-candidate gating (scripts/release-verify.mjs + release-lib.mjs, 8 policy tests), consumes only the verified CI artifact, byte-identical rebuild check, dry_run default true, OIDC provenance publish in environment npm-publish",
-      "codeql.yml, dependabot.yml (7/30-day cooldown), security/audit-exceptions.json, ESLint security rules for library source",
-      "Fix: Escape or cancel in a nested Dialog no longer closes its parent (DialogBase); regression tests in test/behavior.test.tsx",
-      "Docs: security headers and CSP in vercel.json, build-info.json, canonical URL, not-found route, docs-smoke.yml; docs/ci-cd.md",
-      "PR #38 merged as acc4dbc (merge commit). PR head 2446d47: CI run https://github.com/WasteOfADrumBum/one-small-ui/actions/runs/42139132826 all 13 jobs green, CodeQL green.",
-      "main CI run https://github.com/WasteOfADrumBum/one-small-ui/actions/runs/42140582429 on acc4dbc: attempt 1 Browsers (webkit) timed out at 20 min in 'playwright install --with-deps' (Azure apt mirror ~5 s per package); attempt 2 (re-run failed jobs) green. CodeQL run https://github.com/WasteOfADrumBum/one-small-ui/actions/runs/42140582385 green.",
-      "Docs smoke run https://github.com/WasteOfADrumBum/one-small-ui/actions/runs/42140672027 on the production deploy of acc4dbc: 48 passed, 0 failed (https://ui.onesmall.company).",
-      "Publish package dry run https://github.com/WasteOfADrumBum/one-small-ui/actions/runs/42168165923 on acc4dbc (dry_run true): required checks passed, artifact identity passed, independent rebuild byte-identical, consumer Node 18/20/22/24 passed, npm publish --dry-run passed, 'Publish to npm' skipped.",
-      "Tarball onesmall-ui-0.6.1.tgz sha256 b400fe818061bf1d2e3e294ce9fd9c5518233ee5f3576ab60a98c6bb6ba64727, npm shasum 4c04fef1ee83710499ac6494d17a02f1ad0c402b. release-package artifact (90 days).",
-      "npm registry after the dry run: dist-tags latest 0.6.0; versions 0.0.0-stage, 0.1.0, 0.5.0, 0.6.0 (no 0.6.1). No publish, tag, release or dist-tag change was made."
+      "Dec 2026 audit PRs merged: #76 canonical host ui.onesmall.company, #77, #78 SECURITY.md, #80 theme bin, #81, #82, #83 CSS docs, #86 checkpoint freshness",
+      "PR #85 (2026-12-23): BotOffIcon for TaskForge",
+      "PR #90 (2026-12-26): product, design and threat model docs plus a verify skill",
+      "PR #91 (2026-12-28): actions bump",
+      "PR #96 (2026-12-28): AI provenance adopted: agents sign commits (AI-Agent trailers), fill the PR Provenance section and append .engineering/PROVENANCE.md; advisory Provenance check added"
     ],
-    "inProgress": [],
-    "nextAction": "Owner: add the main ruleset (PRs + CI gate, no force push/deletion), create the npm-publish environment with a required reviewer limited to main, and register the npm trusted publisher (environment npm-publish). Then the owner may run Publish package with dry_run off for the current main head. Consider pre-installing or caching the Playwright OS deps for Firefox/WebKit (apt mirror slowness caused one timeout)."
+    "inProgress": [
+      "Dependabot PRs #92 (dev tooling) and #93 (@testing-library/jest-dom 8, major) open"
+    ],
+    "nextAction": "Merge #92 when CI gate is green; check #93 (major) against the test suite before merging. The next npm release (0.6.1 or 0.7.0) is Joshua Small's to publish; TaskForge phase 2 waits on it."
   },
   "decisions": {
     "made": [
@@ -79,13 +71,9 @@
       "Do not run npm audit fix --force or disable audit rules or tests."
     ],
     "unresolved": [
-      "release-provenance is not met for 0.6.0 (no npm attestation, unsigned tag); owner to choose option A, B or C in docs/releases/0.6.0-acceptance.md section E.",
-      "Hub registry still records 0.5.0 and releaseStatus not_started; needs an owner-approved registry PR.",
-      "Page-block (Phase 5) scope needs an owner-written spec before any work.",
-      "Scrollable Popover bodies without focusable content are not keyboard-scrollable in Safari (known limitation, documented).",
-      "main has no branch protection or ruleset; agent tools cannot configure it. Owner: ruleset requiring PRs and the CI gate check, no force push or deletion.",
-      "npm-publish environment protection and the npm trusted publisher (environment npm-publish) are owner settings; not verified.",
-      "Browsers (firefox/webkit) jobs depend on the runner's apt mirror via 'playwright install --with-deps'; one 20-minute timeout on main (run https://github.com/WasteOfADrumBum/one-small-ui/actions/runs/42140582429 attempt 1). Re-run recovers; a durable fix is open."
+      "release-provenance for 0.6.0: option A, B or C (owner, docs/releases/0.6.0-acceptance.md section E)",
+      "Page-block (Phase 5) scope needs an owner-written spec",
+      "Scrollable Popover bodies without focusable content are not keyboard-scrollable in Safari (known limitation, documented)"
     ]
   },
   "verification": {
@@ -226,20 +214,20 @@
   },
   "handoff": {
     "lastAgent": {
-      "tool": "Claude Code",
+      "tool": "Claude Code (Claude Duet)",
       "model": null
     },
-    "checkpointedAt": "2026-11-12T02:08:42Z",
+    "checkpointedAt": "2026-12-28T17:36:36Z",
     "unfinished": [
-      "Owner: main ruleset, npm-publish environment, npm trusted publisher",
-      "Owner provenance decision for 0.6.0 (acceptance record section E)",
-      "Owner: decide and run the 0.6.1 publication (not authorized for agents)",
-      "Optional: make Firefox/WebKit OS dependency install resilient to slow apt mirrors"
+      "Owner: npm trusted publisher and a protected npm-publish environment, then run Publish package with dry_run off for the release",
+      "Owner: provenance choice for 0.6.0 (docs/releases/0.6.0-acceptance.md section E)",
+      "Owner decisions in ROADMAP: source maps in the tarball (item 1), per-component Sass entries (item 2), ModsPack advisory to enforce",
+      "Page-block (Phase 5) scope needs an owner-written spec before any work"
     ],
     "blockers": [
-      "Branch protection and environment protection need the repository owner."
+      "npm publish is owner-only"
     ],
-    "continuation": "Read docs/ci-cd.md. CI/CD work is merged (acc4dbc). The dry run for 0.6.1 passed; a real publish needs the owner settings first. Never publish, tag or change dist-tags; the dry run is safe.",
+    "continuation": "Trust GitHub over this file. Context docs: docs/PRODUCT.md, docs/DESIGN.md, docs/SECURITY.md (threat model), .claude/skills/verify/SKILL.md. Protect main ruleset is active (checked 2026-12-28). Never publish, tag or change dist-tags from an agent session.",
     "uncommittedWorkOutsideCheckpoint": "none",
     "persistedBy": "local-file"
   },
