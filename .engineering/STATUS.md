@@ -1,4 +1,4 @@
-<!-- generated from .engineering/state.json (revision 6); edit state.json through a checkpoint, not this file -->
+<!-- generated from .engineering/state.json (revision 7); edit state.json through a checkpoint, not this file -->
 
 # one-small-ui: development status
 
@@ -7,8 +7,8 @@ All values are **agent-reported**, not independently verified. Check GitHub befo
 - Milestone: 0.6.1 candidate on main, unpublished (npm latest is 0.6.0, checked 2026-12-28)
 - Active task: none recorded
 - Branch: `main`
-- Recorded commit: `03050fa` on `main`
-- Last checkpoint: 2026-12-28T16:14:09Z by Claude Code
+- Recorded commit: `f131036` on `main`
+- Last checkpoint: 2026-12-28T17:36:36Z by Claude Code (Claude Duet)
 
 ## Next action
 
@@ -20,6 +20,7 @@ Merge #92 when CI gate is green; check #93 (major) against the test suite before
 - PR #85 (2026-12-23): BotOffIcon for TaskForge
 - PR #90 (2026-12-26): product, design and threat model docs plus a verify skill
 - PR #91 (2026-12-28): actions bump
+- PR #96 (2026-12-28): AI provenance adopted: agents sign commits (AI-Agent trailers), fill the PR Provenance section and append .engineering/PROVENANCE.md; advisory Provenance check added
 
 ## In progress
 
