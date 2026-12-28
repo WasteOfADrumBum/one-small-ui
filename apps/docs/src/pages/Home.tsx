@@ -4,12 +4,12 @@ import { SolarSystem } from '../site/SolarSystem';
 import { MissionControl } from '../site/cockpit/MissionControl';
 
 const features = [
-  { title: 'WCAG 2.2 AAA', body: 'Every text and background pair is verified at 7:1. 44px targets, visible focus, reduced motion, full keyboard support.' },
-  { title: 'Light & dark', body: 'Two hand-tuned themes driven by CSS variables. Follows the OS or the user, with no flash on load.' },
-  { title: 'SCSS + variables', body: 'Override any token with @use … with (). Or skip Sass and use the compiled CSS.' },
-  { title: 'Classes & data attributes', body: 'Components render plain classes like .os-btn[data-variant]. Use them in any HTML, with or without React.' },
-  { title: 'Utilities', body: 'Tailwind-style responsive atoms (md:os-grid-cols-3) with Bootstrap-friendly names.' },
-  { title: 'Drag & drop', body: 'Upload drop zones with validation and previews, and sortable lists that work by mouse, touch or keyboard.' },
+  { title: 'WCAG 2.2 AAA', href: '#accessibility', body: 'Every text and background pair is verified at 7:1. 44px targets, visible focus, reduced motion, full keyboard support.' },
+  { title: 'Light & dark', href: '#components/theme', body: 'Two hand-tuned themes driven by CSS variables. Follows the OS or the user, with no flash on load.' },
+  { title: 'SCSS + variables', href: '#components/sass-api', body: 'Override any token with @use … with (). Or skip Sass and use the compiled CSS.' },
+  { title: 'Classes & data attributes', href: '#components/javascript', body: 'Components render plain classes like .os-btn[data-variant]. Use them in any HTML, with or without React.' },
+  { title: 'Utilities', href: '#utilities', body: 'Tailwind-style responsive atoms (md:os-grid-cols-3) with Bootstrap-friendly names.' },
+  { title: 'Drag & drop', href: '#components/dropzone', body: 'Upload drop zones with validation and previews, and sortable lists that work by mouse, touch or keyboard.' },
 ];
 
 export function Home() {
@@ -50,7 +50,12 @@ export function Home() {
           {features.map((f) => (
             <Card key={f.title} variant="glass" as="article" interactive>
               <CardBody>
-                <h3 className="os-text-lg">{f.title}</h3>
+                {/* The card looks clickable, so its heading link covers it (os-stretched-link). */}
+                <h3 className="os-text-lg">
+                  <a href={f.href} className="os-stretched-link">
+                    {f.title}
+                  </a>
+                </h3>
                 <p className="os-text-muted">{f.body}</p>
               </CardBody>
             </Card>
