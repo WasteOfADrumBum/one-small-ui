@@ -7,3 +7,4 @@ Rules: `.ai/shared/provenance.md` (One Small AI Engineering Standards). Agent id
 One line per pull request, oldest first: `- <date, UTC> | <#PR or branch> | <agent>: <role> | <why>`.
 
 - 2026-12-28 | #96 | claude-duet: made | adopt AI provenance (ai-standards 1.3.0): agent instructions, PR template, this ledger and an advisory check
+- 2026-12-30 | #97 | claude-duet: made | prevention: Dependabot auto-merge for non-major updates once required checks pass

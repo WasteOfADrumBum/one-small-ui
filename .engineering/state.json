@@ -1,26 +1,27 @@
 {
   "stateVersion": 1,
-  "revision": 7,
-  "checkpointId": "provenance-2026-12-28",
+  "revision": 8,
+  "checkpointId": "prevention-2026-12-30",
   "projectId": "one-small-ui",
   "repository": "https://github.com/WasteOfADrumBum/one-small-ui",
   "hub": "https://github.com/WasteOfADrumBum/one-small-engineering",
   "recorded": {
-    "branch": "main",
-    "commit": "f13103646bb225112011d49691fa15b8cf9d0e71",
-    "recordedAt": "2026-12-28T17:36:36Z"
+    "branch": "claude/prevention",
+    "commit": "43d2116771838965566b550baec405d5251cfce0",
+    "recordedAt": "2026-12-30T18:14:21Z"
   },
   "development": {
     "milestone": "0.6.1 candidate on main, unpublished (npm latest is 0.6.0, checked 2026-12-28)",
     "activeTask": null,
-    "workingBranch": "main",
+    "workingBranch": "claude/prevention",
     "activePr": null,
     "lastCompleted": [
       "Dec 2026 audit PRs merged: #76 canonical host ui.onesmall.company, #77, #78 SECURITY.md, #80 theme bin, #81, #82, #83 CSS docs, #86 checkpoint freshness",
       "PR #85 (2026-12-23): BotOffIcon for TaskForge",
       "PR #90 (2026-12-26): product, design and threat model docs plus a verify skill",
       "PR #91 (2026-12-28): actions bump",
-      "PR #96 (2026-12-28): AI provenance adopted: agents sign commits (AI-Agent trailers), fill the PR Provenance section and append .engineering/PROVENANCE.md; advisory Provenance check added"
+      "PR #96 (2026-12-28): AI provenance adopted: agents sign commits (AI-Agent trailers), fill the PR Provenance section and append .engineering/PROVENANCE.md; advisory Provenance check added",
+      "PR #97 (2026-12-30): Dependabot auto-merge for non-major updates once required checks pass (One Small Engineering docs/pr-watch.md)"
     ],
     "inProgress": [
       "Dependabot PRs #92 (dev tooling) and #93 (@testing-library/jest-dom 8, major) open"
@@ -217,7 +218,7 @@
       "tool": "Claude Code (Claude Duet)",
       "model": null
     },
-    "checkpointedAt": "2026-12-28T17:36:36Z",
+    "checkpointedAt": "2026-12-30T18:14:21Z",
     "unfinished": [
       "Owner: npm trusted publisher and a protected npm-publish environment, then run Publish package with dry_run off for the release",
       "Owner: provenance choice for 0.6.0 (docs/releases/0.6.0-acceptance.md section E)",
